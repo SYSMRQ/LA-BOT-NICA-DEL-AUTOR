@@ -6,12 +6,15 @@
     <title>La Botánica del Autor | Menú</title>
     <style>
         :root {
-            --color-fondo: #121212;
-            --color-texto: #e0d8c3;
-            --color-dorado-1: #daa520;
-            --color-dorado-2: #f3e5ab;
-            --color-dorado-3: #aa771c;
+            --color-fondo: #AC8887; /* Fondo general y zona de platos */
+            --color-hero: #AC8887; /* Tono de la zona superior */
+            --color-vino: #5c1d28; /* Color vino sobrio */
+            --color-vino-oscuro: #3d1119; /* Vino profundo para títulos y acentos */
+            --color-vino-suave: #7a2937; /* Vino medio para acentos */
+            --color-secundario: #5c1d28; /* Color vino para las descripciones */
+            --color-linea: rgba(61, 17, 25, 0.25);
             --color-blanco: #ffffff;
+            --img-restaurante-minimalista: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
         }
 
         * {
@@ -19,23 +22,76 @@
         }
 
         body {
+            position: relative;
             margin: 0;
             padding: 0;
             font-family: 'Georgia', serif;
             background-color: var(--color-fondo);
-            color: var(--color-texto);
+            color: var(--color-vino-oscuro);
             line-height: 1.6;
         }
 
+        /* Imagen de fondo difuminada en toda la zona inferior */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -16px;
+            background: var(--img-restaurante-minimalista) center/cover no-repeat;
+            filter: blur(6px) saturate(0.8);
+            z-index: -2;
+        }
+
+        /* Velo #AC8887 sobre la imagen difuminada del menú */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(172, 136, 135, 0.86),
+                rgba(172, 136, 135, 0.92)
+            );
+            z-index: -1;
+        }
+
         .hero {
+            position: relative;
+            overflow: hidden;
             height: 80vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.95)), url('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover;
+            background-color: var(--color-hero);
             padding: 20px;
+            border-bottom: none;
+        }
+
+        /* Imagen de fondo difuminada arriba para que no se pierdan las letras */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -18px;
+            background: var(--img-restaurante-minimalista) center/cover no-repeat;
+            filter: blur(6px) saturate(0.82);
+            z-index: 0;
+        }
+
+        /* Velo #AC8887 sobre la imagen difuminada superior */
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                rgba(172, 136, 135, 0.62),
+                rgba(172, 136, 135, 0.76)
+            );
+            z-index: 1;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
         }
 
         /* Estilo para tu imagen PNG transparente */
@@ -43,15 +99,17 @@
             width: 160px;
             height: auto;
             margin-bottom: 20px;
-            filter: drop-shadow(0px 8px 20px rgba(0, 0, 0, 0.9));
+            filter: drop-shadow(0px 6px 14px rgba(61, 17, 25, 0.35));
         }
 
-        /* Estilo de letras doradas metálicas */
-        .gold-text {
-            background: linear-gradient(135deg, var(--color-dorado-2) 0%, var(--color-dorado-1) 40%, var(--color-dorado-3) 80%, var(--color-dorado-2) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.15);
+        /* Letras en tono vino sobrio */
+        .wine-text {
+            color: var(--color-vino);
+        }
+
+        .hero h1 {
+            color: var(--color-vino-oscuro);
+            text-shadow: 0px 1px 8px rgba(255, 255, 255, 0.35);
         }
 
         h1 {
@@ -64,15 +122,15 @@
         .eslogan {
             font-size: 1.15rem;
             font-style: italic;
-            color: var(--color-dorado-2);
+            color: var(--color-vino-oscuro);
             max-width: 500px;
             letter-spacing: 1.5px;
-            opacity: 0.9;
+            text-shadow: 0px 1px 6px rgba(255, 255, 255, 0.35);
         }
 
         .menu-section {
             padding: 50px 20px;
-            max-width: 800px;
+            max-width: 780px;
             margin: 0 auto;
         }
 
@@ -80,15 +138,22 @@
             text-align: center;
             font-size: 1.8rem;
             margin-top: 60px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-            padding-bottom: 15px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--color-linea);
+            padding-bottom: 14px;
             text-transform: uppercase;
             letter-spacing: 3px;
         }
 
+        /* Platillos libres sin cuadro ni fondo */
         .platillo-container {
-            margin-bottom: 25px;
+            padding: 14px 0;
+            margin-bottom: 14px;
+            border-bottom: 1px dotted var(--color-linea);
+        }
+
+        .platillo-container:last-child {
+            border-bottom: none;
         }
 
         .platillo {
@@ -98,12 +163,14 @@
             gap: 15px;
         }
 
+        /* Nombres de los platillos en blanco */
         .nombre-platillo {
             font-weight: bold;
             font-size: 1.05rem;
             text-transform: uppercase;
             color: var(--color-blanco);
             letter-spacing: 1px;
+            text-shadow: 0px 1px 4px rgba(61, 17, 25, 0.35);
         }
 
         .precio {
@@ -112,9 +179,10 @@
             white-space: nowrap;
         }
 
+        /* Descripciones en color vino */
         .descripcion {
-            font-size: 0.9rem;
-            color: #b5b0a1;
+            font-size: 0.92rem;
+            color: var(--color-secundario);
             margin-top: 5px;
             margin-bottom: 0;
         }
@@ -122,9 +190,13 @@
         footer {
             text-align: center;
             padding: 50px 20px;
-            background-color: #0b0b0b;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            background-color: #260b10;
+            border-top: 3px solid var(--color-vino-suave);
             font-size: 0.95rem;
+        }
+
+        footer .wine-text {
+            color: #e8b4bc;
         }
 
         .footer-content {
@@ -134,10 +206,13 @@
 
         .footer-content p {
             margin: 8px 0;
-            color: #b5b0a1;
+            color: #dfd3d5;
         }
 
         @media (max-width: 600px) {
+            body::before {
+                position: absolute;
+            }
             h1 {
                 font-size: 2rem;
                 letter-spacing: 2px;
@@ -164,116 +239,122 @@
 
     <header class="hero">
         <img src="logo.png" alt="La Botánica del Autor" class="logo-emblem">
-        <h1 class="gold-text">La Botánica del Autor</h1>
+        <h1 class="wine-text">La Botánica del Autor</h1>
         <p class="eslogan">Donde la naturaleza se vuelve arte en el plato.</p>
     </header>
 
     <section id="menu" class="menu-section">
         
-        <h2 class="categoria-titulo gold-text">Entradas</h2>
+        <h2 class="categoria-titulo wine-text">Entradas</h2>
         
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Remolacha en tres texturas</span><span class="precio gold-text">Q 72</span></div>
+            <div class="platillo"><span class="nombre-platillo">Remolacha en tres texturas</span><span class="precio wine-text">Q 72</span></div>
             <p class="descripcion">Remolacha asada, esfera líquida de remolacha y polvo de tierra comestible, queso de cabra ahumado en casa.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Vieira sellada sobre ceniza de puerro</span><span class="precio gold-text">Q 95</span></div>
+            <div class="platillo"><span class="nombre-platillo">Vieira sellada sobre ceniza de puerro</span><span class="precio wine-text">Q 95</span></div>
             <p class="descripcion">Vieira dorada a la perfección, crema de coliflor tostada, aceite de perejil y aire de limón.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Tartar de res añejada con yema curada</span><span class="precio gold-text">Q 88</span></div>
+            <div class="platillo"><span class="nombre-platillo">Tartar de res añejada con yema curada</span><span class="precio wine-text">Q 88</span></div>
             <p class="descripcion">Res añejada 21 días, yema curada en sal, alcaparras fritas y pan de fermentación lenta.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Foie gras con compota de higo y cacao</span><span class="precio gold-text">Q 110</span></div>
+            <div class="platillo"><span class="nombre-platillo">Foie gras con compota de higo y cacao</span><span class="precio wine-text">Q 110</span></div>
             <p class="descripcion">Foie gras sellado, compota de higo especiada, tierra de cacao y brioche tostado.</p>
         </div>
 
-        <h2 class="categoria-titulo gold-text">Plato Fuerte</h2>
+        <h2 class="categoria-titulo wine-text">Plato Fuerte</h2>
         
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Cordero a baja temperatura, 48 horas</span><span class="precio gold-text">Q 195</span></div>
+            <div class="platillo"><span class="nombre-platillo">Cordero a baja temperatura, 48 horas</span><span class="precio wine-text">Q 195</span></div>
             <p class="descripcion">Pierna de cordero cocida al vacío, puré de apio nabo ahumado, jus reducido de romero y vino tinto.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Róbalo en costra de hierbas del jardín</span><span class="precio gold-text">Q 168</span></div>
+            <div class="platillo"><span class="nombre-platillo">Róbalo en costra de hierbas del jardín</span><span class="precio wine-text">Q 168</span></div>
             <p class="descripcion">Róbalo fresco, velouté de mariscos, espárragos verdes y polvo de aceituna negra deshidratada.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Pato confitado con puré de membrillo</span><span class="precio gold-text">Q 175</span></div>
+            <div class="platillo"><span class="nombre-platillo">Pato confitado con puré de membrillo</span><span class="precio wine-text">Q 175</span></div>
             <p class="descripcion">Pierna de pato confitada 6 horas, piel crocante, puré de membrillo especiado y reducción de oporto.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Risotto negro de calamar y erizo de mar</span><span class="precio gold-text">Q 152</span></div>
+            <div class="platillo"><span class="nombre-platillo">Risotto negro de calamar y erizo de mar</span><span class="precio wine-text">Q 152</span></div>
             <p class="descripcion">Arroz teñido con tinta de calamar, calamar salteado, erizo de mar fresco y aceite de ajo negro.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Costilla corta braseada en vino tinto y cacao</span><span class="precio gold-text">Q 182</span></div>
+            <div class="platillo"><span class="nombre-platillo">Costilla corta braseada en vino tinto y cacao</span><span class="precio wine-text">Q 182</span></div>
             <p class="descripcion">Costilla de res cocida a fuego lento 14 horas, puré de papa trufado y vegetales de raíz glaseados.</p>
         </div>
+	 
+	<div class="platillo-container">
+            <div class="platillo"><span class="nombre-platillo">Ballotine rellena de mouselline de pollo con piztacho </span><span class="precio wine-text">Q 100</span></div>
+            <p class="descripcion">Ballotine de pollo rellena de mouselline de pollo con piztacho y vegetales glaseados .</p>
+        </div>
 
-        <h2 class="categoria-titulo gold-text">Postres</h2>
+        <h2 class="categoria-titulo wine-text">Postres</h2>
         
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Esfera de chocolate al 70% con sorpresa interior</span><span class="precio gold-text">Q 58</span></div>
+            <div class="platillo"><span class="nombre-platillo">Esfera de chocolate al 70% con sorpresa interior</span><span class="precio wine-text">Q 58</span></div>
             <p class="descripcion">Esfera de chocolate que se derrite en mesa, revelando helado de vainilla de Tahití y frutos rojos.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Deconstrucción de limón</span><span class="precio gold-text">Q 50</span></div>
+            <div class="platillo"><span class="nombre-platillo">Deconstrucción de limón</span><span class="precio wine-text">Q 50</span></div>
             <p class="descripcion">Gel de limón, merengue tostado, sorbete cítrico y polvo de galleta de mantequilla.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Textura de café y avellana</span><span class="precio gold-text">Q 52</span></div>
+            <div class="platillo"><span class="nombre-platillo">Textura de café y avellana</span><span class="precio wine-text">Q 52</span></div>
             <p class="descripcion">Cremoso de café, praliné de avellana, tierra de cacao y espuma de leche tibia.</p>
         </div>
 
-        <h2 class="categoria-titulo gold-text">Bebidas</h2>
+        <h2 class="categoria-titulo wine-text">Bebidas</h2>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Ceniza y Humo</span><span class="precio gold-text">Q 72</span></div>
+            <div class="platillo"><span class="nombre-platillo">Ceniza y Humo</span><span class="precio wine-text">Q 72</span></div>
             <p class="descripcion">Mezcal, licor de café, bitters de cacao ahumado con romero al momento de servir.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Jardín Botánico</span><span class="precio gold-text">Q 65</span></div>
+            <div class="platillo"><span class="nombre-platillo">Jardín Botánico</span><span class="precio wine-text">Q 65</span></div>
             <p class="descripcion">Gin infusionado con hierbas de temporada, tónica artesanal y flores comestibles.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Barrel Aged Old Fashioned</span><span class="precio gold-text">Q 78</span></div>
+            <div class="platillo"><span class="nombre-platillo">Barrel Aged Old Fashioned</span><span class="precio wine-text">Q 78</span></div>
             <p class="descripcion">Whisky añejado en barrica por 30 días, bitters de naranja y azúcar de caña quemada.</p>
         </div>
         
-       <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Pinot Noir, Chile</span><span class="precio gold-text">Q 55</span></div>
-        	<p class="descripcion">6 oz.</p>
-	</div>
+        <div class="platillo-container">
+            <div class="platillo"><span class="nombre-platillo">Pinot Noir, Chile</span><span class="precio wine-text">Q 55</span></div>
+            <p class="descripcion">6 oz.</p>
+        </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Chardonnay Barrica, Argentina</span><span class="precio gold-text">Q 52</span></div>
-        	<p class="descripcion">6 oz.</p>
-	</div>
+            <div class="platillo"><span class="nombre-platillo">Chardonnay Barrica, Argentina</span><span class="precio wine-text">Q 52</span></div>
+            <p class="descripcion">6 oz.</p>
+        </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Champagne Brut Nature, Francia</span><span class="precio gold-text">Q 95</span></div>
-        	<p class="descripcion">6 oz.</p>
+            <div class="platillo"><span class="nombre-platillo">Champagne Brut Nature, Francia</span><span class="precio wine-text">Q 95</span></div>
+            <p class="descripcion">6 oz.</p>
+        </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Infusión fría de hierbas de autor</span><span class="precio gold-text">Q 30</span></div>
+            <div class="platillo"><span class="nombre-platillo">Infusión fría de hierbas de autor</span><span class="precio wine-text">Q 30</span></div>
             <p class="descripcion">Mezcla de hierbas de la casa, cítricos frescos y un toque de miel de flor.</p>
         </div>
 
         <div class="platillo-container">
-            <div class="platillo"><span class="nombre-platillo">Kombucha artesanal de jengibre</span><span class="precio gold-text">Q 32</span></div>
+            <div class="platillo"><span class="nombre-platillo">Kombucha artesanal de jengibre</span><span class="precio wine-text">Q 32</span></div>
             <p class="descripcion">Fermentación propia con jengibre fresco y un toque de cardamomo.</p>
         </div>
 
@@ -281,13 +362,13 @@
 
     <footer>
         <div class="footer-content">
-            <p class="gold-text" style="font-size: 1.2rem; margin-bottom: 5px;"><strong>La Botánica del Autor</strong></p>
+            <p class="wine-text" style="font-size: 1.2rem; margin-bottom: 5px;"><strong>La Botánica del Autor</strong></p>
             <p style="font-style: italic; margin-bottom: 20px;">Experiencia Gastronómica de Vanguardia</p>
             
             <p>📍 <strong>Dirección:</strong> 4ª Calle Poniente #18, Antigua Guatemala</p>
             <p>📞 <strong>Teléfono:</strong> +502 7832-4590</p>
             <p>✉️ <strong>Correo:</strong> Labotanicadelautor@gmail.com</p>
-            <p style="margin-top: 15px;"><span class="gold-text">Instagram & Facebook:</span> @botanicadelautor</p>
+            <p style="margin-top: 15px;"><span class="wine-text">Instagram & Facebook:</span> @botanicadelautor</p>
         </div>
     </footer>
 
